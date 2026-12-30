@@ -11,7 +11,9 @@ source:
 
 build:
   noarch: generic
-  number: 0
+  number: 1
+  run_exports:
+    - {{ pin_subpackage("rawtools", max_pin="x") }}
 
 requirements:
   build:
@@ -20,7 +22,7 @@ requirements:
 
 test:
   commands:
-    - bash rawtools.sh parse -f void -p
+    - rawtools.sh parse -f "sample file.txt" -p | grep -F "sample file.txt does not appear to be a .raw file"
 
 about:
     home: https://github.com/kevinkovalchik/RawTools
